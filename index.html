@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neta</title>
+  <meta name="description" content="Neta is a reporting tool for online sellers, currently in private beta.">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #1c2430;
+      --muted: #5b6676;
+      --line: #dfe3e8;
+      --accent: #0f6b5c;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #12161c;
+        --fg: #e8ecf1;
+        --muted: #9aa5b4;
+        --line: #2a323d;
+        --accent: #4fc3ae;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    main, header, footer {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 24px;
+    }
+    .brand { font-weight: 700; font-size: 1.25rem; letter-spacing: .02em; }
+    .lang button {
+      font: inherit;
+      font-size: .9rem;
+      color: var(--muted);
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 2px 10px;
+      cursor: pointer;
+    }
+    .lang button[aria-pressed="true"] { color: var(--fg); border-color: var(--accent); }
+    h1 { font-size: 2.2rem; line-height: 1.2; margin: 3rem 0 .5rem; }
+    h2 { font-size: 1.1rem; margin: 2.2rem 0 .4rem; }
+    p, ul { margin: .5rem 0; }
+    ul { padding-left: 1.2rem; }
+    .lead { font-size: 1.2rem; color: var(--muted); }
+    .badge {
+      display: inline-block;
+      font-size: .8rem;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 1px 10px;
+      margin-top: .8rem;
+    }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1rem;
+      padding-bottom: 3rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .85rem;
+    }
+    /* Both languages are visible without JavaScript; with it, only the chosen one. */
+    html.js [data-lang]:not(.active) { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="brand">Neta</span>
+    <span class="lang" role="group" aria-label="Language / Idioma">
+      <button type="button" data-set="en" aria-pressed="true">EN</button>
+      <button type="button" data-set="es" aria-pressed="false">ES</button>
+    </span>
+  </header>
+
+  <main>
+    <section data-lang="en" lang="en" class="active">
+      <h1>Neta</h1>
+      <p class="lead">Reporting tool for online sellers.</p>
+      <span class="badge">Private beta</span>
+
+      <h2>Privacy</h2>
+      <ul>
+        <li>Neta is read-only: it reads shop data you authorize and never changes your shop.</li>
+        <li>Access is granted through the marketplace's OAuth consent screen. Neta never asks for or stores your password.</li>
+        <li>Neta is designed not to store buyers' personal data.</li>
+        <li>When you disconnect your shop, your data is deleted.</li>
+      </ul>
+    </section>
+
+    <section data-lang="es" lang="es">
+      <h1>Neta</h1>
+      <p class="lead">Herramienta de reportes para vendedores en línea.</p>
+      <span class="badge">Beta privada</span>
+
+      <h2>Privacidad</h2>
+      <ul>
+        <li>Neta es de solo lectura: lee los datos de tu tienda que tú autorizas y nunca la modifica.</li>
+        <li>El acceso se concede en la pantalla de consentimiento OAuth del marketplace. Neta nunca te pide ni guarda tu contraseña.</li>
+        <li>Neta está diseñada para no guardar datos personales de los compradores.</li>
+        <li>Al desconectar tu tienda, tus datos se eliminan.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p data-lang="en" lang="en" class="active">The term 'Etsy' is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy, Inc.</p>
+    <p data-lang="es" lang="es">El término 'Etsy' es una marca registrada de Etsy, Inc. Esta aplicación usa la API de Etsy, pero Etsy, Inc. no la respalda ni la certifica.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+
+      function setLang(lang) {
+        root.lang = lang;
+        document.querySelectorAll('[data-lang]').forEach(function (el) {
+          el.classList.toggle('active', el.getAttribute('data-lang') === lang);
+        });
+        document.querySelectorAll('[data-set]').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b.getAttribute('data-set') === lang));
+        });
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+      }
+
+      var saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      var initial = saved || ((navigator.language || 'en').slice(0, 2) === 'es' ? 'es' : 'en');
+      setLang(initial);
+
+      document.querySelectorAll('[data-set]').forEach(function (b) {
+        b.addEventListener('click', function () { setLang(b.getAttribute('data-set')); });
+      });
+    })();
+  </script>
+</body>
+</html>
